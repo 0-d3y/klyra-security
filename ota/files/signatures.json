@@ -1,0 +1,65 @@
+{
+    "updatedAt":  "2026-12-30T22:37:08Z",
+    "maliciousHashes":  {
+                            "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f":  {
+                                                                                                     "severity":  "CRITICAL",
+                                                                                                     "family":  "EICAR-Test-Signature"
+                                                                                                 }
+                        },
+    "version":  "5.0.0",
+    "vulnerabilityRules":  [
+                               {
+                                   "id":  "VULN-A11Y-OVERLAY",
+                                   "requiresAll":  [
+                                                       "android.permission.BIND_ACCESSIBILITY_SERVICE",
+                                                       "android.permission.SYSTEM_ALERT_WINDOW"
+                                                   ],
+                                   "titleAr":  "اختطاف الشاشة وسرقة البيانات عبر إمكانية الوصول",
+                                   "severity":  "CRITICAL",
+                                   "title":  "Banking Overlay \u0026 Accessibility Hijack",
+                                   "cwe":  "CWE-1021"
+                               },
+                               {
+                                   "id":  "VULN-SMS-OTP",
+                                   "requiresAll":  [
+                                                       "android.permission.READ_SMS",
+                                                       "android.permission.INTERNET"
+                                                   ],
+                                   "titleAr":  "اعتراض رموز التحقق SMS بالخلفية",
+                                   "severity":  "CRITICAL",
+                                   "title":  "Silent SMS OTP Interception",
+                                   "cwe":  "CWE-200"
+                               },
+                               {
+                                   "id":  "VULN-ANTI-UNINSTALL",
+                                   "requiresAll":  [
+                                                       "android.permission.BIND_DEVICE_ADMIN",
+                                                       "android.permission.RECEIVE_BOOT_COMPLETED"
+                                                   ],
+                                   "titleAr":  "قفل منع الحذف عبر مسؤول الجهاز",
+                                   "severity":  "HIGH",
+                                   "title":  "Anti-Uninstall Device Admin Lock",
+                                   "cwe":  "CWE-912"
+                               },
+                               {
+                                   "id":  "VULN-SILENT-DROPPER",
+                                   "requiresAll":  [
+                                                       "android.permission.REQUEST_INSTALL_PACKAGES",
+                                                       "android.permission.BIND_ACCESSIBILITY_SERVICE"
+                                                   ],
+                                   "titleAr":  "تثبيت تطبيقات خبيثة بصمت",
+                                   "severity":  "CRITICAL",
+                                   "title":  "Silent Secondary APK Dropper",
+                                   "cwe":  "CWE-494"
+                               }
+                           ],
+    "maliciousC2Domains":  [
+                               "api.telegram.org/bot",
+                               "discord.com/api/webhooks",
+                               "discordapp.com/api/webhooks",
+                               "ngrok-free.app",
+                               "trycloudflare.com",
+                               "duckdns.org",
+                               "serveo.net"
+                           ]
+}

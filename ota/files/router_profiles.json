@@ -1,0 +1,53 @@
+{
+    "version":  "5.0.0",
+    "supportedVendors":  [
+                             {
+                                 "label":  "ZTE / Tozed 4G CPE (Yemen 4G / Sam 4G / AdenNet)",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  true,
+                                 "id":  "ZteTozed"
+                             },
+                             {
+                                 "label":  "ZTE Classic 4G/LTE CPE",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  true,
+                                 "id":  "ZteClassic"
+                             },
+                             {
+                                 "label":  "Huawei HiLink 4G/5G CPE (B310/B315/B525/B535/B818)",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  false,
+                                 "id":  "HuaweiHiLink"
+                             },
+                             {
+                                 "label":  "Tenda Wi-Fi \u0026 4G Routers",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  true,
+                                 "id":  "Tenda"
+                             },
+                             {
+                                 "label":  "D-Link DIR / DSL / DWR LTE",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  false,
+                                 "id":  "DLink"
+                             },
+                             {
+                                 "label":  "TP-Link Archer / TL-WR / MR6400",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  false,
+                                 "id":  "TpLink"
+                             },
+                             {
+                                 "label":  "MikroTik RouterOS REST API",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  true,
+                                 "id":  "MikroTik"
+                             },
+                             {
+                                 "label":  "OpenWrt / LuCI",
+                                 "supportsRfMHz":  true,
+                                 "supportsCoverage":  true,
+                                 "id":  "OpenWrtLuci"
+                             }
+                         ]
+}

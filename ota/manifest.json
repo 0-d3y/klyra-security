@@ -1,0 +1,33 @@
+{
+    "ota_version":  "5.0.0",
+    "enabled":  true,
+    "notes_ar":  "تحديثات الحماية الشاملة، إدارة الراوتر وترددات MHz، والربط الفوري عبر QR",
+    "windows_version":  "1.0.0",
+    "files":  [
+                  {
+                      "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/signatures.json",
+                      "path":  "signatures.json",
+                      "sha256":  "da8c7939d8feb44e296370f3b903d1e911b6a8f0c3b77bc2826a811104ddb508",
+                      "size_bytes":  4068
+                  },
+                  {
+                      "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/router_profiles.json",
+                      "path":  "router_profiles.json",
+                      "sha256":  "7ae65408a5728512c50dc241af1793da75c482f2e9bba5f4de28e134eb1c3ca2",
+                      "size_bytes":  2607
+                  },
+                  {
+                      "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/ui_config.json",
+                      "path":  "ui_config.json",
+                      "sha256":  "7ffab5d881d6b501915d61444958e82fcd1d783b98952a14017ad9c3fa2a7058",
+                      "size_bytes":  242
+                  }
+              ],
+    "published_at":  "2026-12-30T22:37:09Z",
+    "notes_en":  "Full protection update, multi-router MHz broadcast control, and instant QR sync",
+    "platforms":  [
+                      "android",
+                      "windows"
+                  ],
+    "app_version":  "5.0.0"
+}

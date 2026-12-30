@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كلايرا للحماية — Klyra Security | S4Tech</title>
+  <meta name="description" content="منظومة الحماية السيبرانية الأصلية لأنظمة ويندوز وأندرويد — رادار فحص فوري، كشف ملفات بايثون وEXE، وإدارة متقدمة للراوتر وترددات MHz." />
+  <link rel="icon" type="image/png" href="./assets/klyra-logo-white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Oxanium:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0e0e11;
+      --bg-card: #17171c;
+      --bg-raised: #202128;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f2f2f5;
+      --text-secondary: #a5a7b4;
+      --text-muted: #767887;
+      --accent: #00d68f;
+      --accent-ink: #062117;
+      --accent-bg: rgba(0, 214, 143, 0.12);
+      --warn: #f5a623;
+      --logo-filter: none;
+      --shimmer-a: #1c1d24;
+      --shimmer-b: #2a2c36;
+    }
+    [data-theme="light"] {
+      --bg-page: #f6f7f9;
+      --bg-card: #ffffff;
+      --bg-raised: #eef0f4;
+      --border-hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-primary: #111318;
+      --text-secondary: #4a5060;
+      --text-muted: #757c8d;
+      --accent: #00a870;
+      --accent-ink: #ffffff;
+      --accent-bg: rgba(0, 168, 112, 0.11);
+      --logo-filter: invert(1);
+      --shimmer-a: #e7eaf0;
+      --shimmer-b: #f4f6fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .font-brand { font-family: 'Oxanium', 'Cairo', sans-serif; }
+
+    /* ===== 7-SECOND LANGUAGE-AWARE SLOW-MOTION SPLASH ===== */
+    #splash {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--bg-page);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .splash-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .splash-emblem { position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
+    .splash-emblem img {
+      width: 38px; height: 38px; object-fit: contain; filter: var(--logo-filter);
+      opacity: 0; transform: scale(0.72);
+      transition: opacity 1100ms ease-out, transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .splash-emblem.s1 img { opacity: 1; transform: scale(1); }
+    .splash-emblem svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .splash-shield-path {
+      stroke: var(--text-primary); stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+      transition: stroke-dashoffset 2200ms cubic-bezier(0.22, 0.85, 0.30, 1), opacity 420ms ease-out;
+    }
+    .splash-emblem.s2 .splash-shield-path { stroke-dashoffset: 0; opacity: 0.96; }
+    .splash-wordmark-wrap {
+      max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+      transition: max-width 1300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 1100ms ease-out;
+    }
+    .splash-wordmark-wrap.s3 { max-width: 180px; opacity: 1; }
+    .splash-wordmark { font-size: 30px; font-weight: 700; color: var(--text-primary); }
+    .splash-bar { width: 186px; height: 3px; border-radius: 2px; background: var(--bg-raised); margin-top: 28px; overflow: hidden; }
+    .splash-bar > div { height: 100%; width: 0%; background: var(--accent); border-radius: 2px; }
+    .splash-footer { position: fixed; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 5px; opacity: 0.9; direction: ltr; }
+    .splash-footer img { width: 34px; height: 34px; object-fit: contain; filter: var(--logo-filter); }
+    .splash-footer span { font-family: 'Oxanium', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-secondary); }
+
+    /* ===== FIXED HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+    .nav-bar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-primary); }
+    .brand img { width: 28px; height: 28px; filter: var(--logo-filter); }
+    .brand span { font-size: 19px; font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 18px; border-radius: 10px; font-family: inherit;
+      font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+      border: 1px solid transparent; transition: transform 140ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-sec { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-sec:hover { background: var(--bg-raised); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); height: 34px; padding: 0 11px; font-size: 12.5px; }
+    .btn-ghost:hover { color: var(--text-primary); background: var(--bg-raised); }
+
+    /* ===== HERO ===== */
+    .hero { padding: 56px 0 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+    @media (max-width: 980px) { .hero { grid-template-columns: 1fr; padding: 36px 0 52px; gap: 36px; } }
+    h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.28; font-weight: 700; letter-spacing: -0.015em; }
+    .hero p { margin-top: 16px; color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; max-width: 540px; }
+    .cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .os-pill { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    /* ===== REALISTIC SKELETON SHIMMER ===== */
+    .skeleton-box {
+      position: relative; overflow: hidden; background: var(--shimmer-a);
+    }
+    .skeleton-box::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--shimmer-b) 50%, transparent 100%);
+      animation: shimmer 1.4s infinite ease-in-out;
+    }
+    .skeleton-box.loaded::after { display: none; }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .skeleton-box img { opacity: 0; transition: opacity 320ms ease; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .skeleton-box.loaded img { opacity: 1; }
+
+    /* ===== OPEN LAPTOP HARDWARE MOCKUP ===== */
+    .showcase-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-family: inherit;
+      background: transparent; color: var(--text-muted); border: 1px solid var(--border-hairline); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-raised); color: var(--text-primary); border-color: var(--border-strong); font-weight: 600; }
+
+    .laptop { direction: ltr; width: 100%; max-width: 760px; margin: 0 auto; user-select: none; }
+    .laptop-lid {
+      width: 92%; margin: 0 auto; border-radius: 18px 18px 4px 4px; padding: 13px 13px 11px;
+      background: linear-gradient(180deg, #272930 0%, #17181d 100%);
+      border: 1.5px solid rgba(255,255,255,0.16); border-bottom: none;
+      box-shadow: 0 -2px 24px rgba(0,214,143,0.06), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .laptop-cam { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .laptop-cam span:first-child { width: 6px; height: 6px; border-radius: 50%; background: #090a0d; border: 1px solid rgba(255,255,255,0.18); }
+    .laptop-cam span:last-child { width: 3px; height: 3px; border-radius: 50%; background: rgba(0,214,143,0.75); }
+    .laptop-screen {
+      position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1220 / 790;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .laptop-screen::before {
+      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.055) 0%, transparent 38%);
+    }
+    .laptop-hinge {
+      width: 92%; height: 4px; margin: 0 auto;
+      background: linear-gradient(90deg, #131419 0%, #343742 18%, #1d1f26 50%, #343742 82%, #131419 100%);
+    }
+    .laptop-base {
+      position: relative; width: 100%; height: 18px; border-radius: 3px 3px 16px 16px;
+      background: linear-gradient(180deg, #3c3f49 0%, #262830 58%, #18191f 100%);
+      border-top: 1px solid rgba(255,255,255,0.24);
+      box-shadow: 0 24px 44px -12px rgba(0,0,0,0.82);
+    }
+    [data-theme="light"] .laptop-base { background: linear-gradient(180deg, #d7dae2 0%, #aeb3c0 58%, #8c919e 100%); box-shadow: 0 22px 42px -12px rgba(15,23,42,0.3); }
+    .laptop-notch {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 15%; height: 5px; border-radius: 0 0 6px 6px; background: #181a20;
+    }
+    .laptop-shadow { width: 88%; height: 8px; margin: 4px auto 0; border-radius: 99px; background: radial-gradient(ellipse, rgba(0,0,0,0.45), transparent 75%); }
+
+    /* ===== TITANIUM PHONE MOCKUP ===== */
+    .phone {
+      direction: ltr; width: 282px; margin: 0 auto; border-radius: 44px; padding: 10px;
+      background: #242529; border: 1.5px solid rgba(255,255,255,0.14);
+      box-shadow: 0 26px 58px -18px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+    .phone-screen { position: relative; border-radius: 34px; overflow: hidden; aspect-ratio: 9 / 19.3; }
+    .phone-di {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 4;
+      width: 76px; height: 20px; border-radius: 12px; background: #060607; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .showcase-caption { margin-top: 14px; font-size: 13px; color: var(--text-secondary); text-align: center; }
+
+    /* ===== CAPABILITIES & SECURITY SECTIONS ===== */
+    section.band { border-top: 1px solid var(--border-hairline); padding: 56px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      border-radius: 14px; padding: 22px;
+    }
+    .card .tag { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 8px; display: inline-block; }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; line-height: 1.75; color: var(--text-secondary); }
+    footer { border-top: 1px solid var(--border-hairline); padding: 36px 0; }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  </style>
+</head>
+<body>
+  <!-- 7-SECOND LANGUAGE-AWARE SLOW-MOTION CHOREOGRAPHED SPLASH -->
+  <div id="splash" aria-label="Loading Klyra Security">
+    <div class="splash-lockup" id="splashLockup">
+      <div class="splash-emblem" id="splashEmblem">
+        <img src="./assets/klyra-logo-white.png" alt="Klyra" />
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path class="splash-shield-path" pathLength="100"
+            d="M76.5 20.5 C67.5 15 58.2 13 50 13 C39.8 13 29 15.8 21.5 21 C17.5 23.8 16.5 27.6 16.5 33.8 C16.5 45 16.8 55.2 19.5 65 C23.6 79.5 36.2 87.8 47 91.2 C49 91.9 51 91.9 53 91.2 C63 88 71.5 82.4 77.2 74.5" />
+        </svg>
+      </div>
+      <div class="splash-wordmark-wrap" id="splashWordWrap">
+        <span class="splash-wordmark" id="splashWord">كلايرا</span>
+      </div>
+    </div>
+    <div class="splash-bar"><div id="splashFill"></div></div>
+    <div class="splash-footer">
+      <img src="./assets/s4tech-white.png" alt="S4Tech" />
+      <span>S4Tech</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap nav-bar">
+      <a href="#" class="brand">
+        <img src="./assets/klyra-logo-white.png" alt="Klyra" />
+        <span id="navBrand">كلايرا</span>
+      </a>
+      <div class="nav-actions">
+        <a href="https://github.com/0-d3y/klyra-security/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Releases</a>
+        <button type="button" class="btn btn-ghost" id="langBtn">English</button>
+        <button type="button" class="btn btn-ghost" id="themeBtn">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1 id="heroTitle">تطبيقات حماية أصلية لويندوز وأندرويد</h1>
+        <p id="heroDesc">فحص فوري بسرعة 60 إطار لكل الأقراص وتطبيقات EXE وملفات بايثون وفلاشات USB، مع إدارة كاملة للراوتر ومدى البث وترددات MHz وتحديثات تلقائية صامتة عبر GitHub.</p>
+        <div class="cta-row">
+          <a id="primaryCta" href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Windows-Setup.exe" class="btn btn-accent">تحميل كلايرا للويندوز</a>
+          <a href="https://github.com/0-d3y/klyra-security" target="_blank" rel="noopener" class="btn btn-sec" id="repoCta">المستودع الرسمي والتحقق SHA-256</a>
+        </div>
+        <div class="os-pill">
+          <span class="dot" id="osDot"></span>
+          <span id="osHint">تم اكتشاف جهازك: Windows · التحميل المباشر من GitHub Releases</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE OPEN LAPTOP / TITANIUM PHONE SHOWCASE -->
+      <div>
+        <div class="showcase-top">
+          <div class="tabs" id="slideTabs"></div>
+          <button type="button" class="btn btn-ghost" id="modeSwitchBtn">معاينة تطبيق الهاتف</button>
+        </div>
+
+        <div id="laptopWrap" class="laptop">
+          <div class="laptop-lid">
+            <div class="laptop-cam"><span></span><span></span></div>
+            <div class="laptop-screen skeleton-box" id="laptopScreenBox">
+              <img id="laptopImg" alt="Klyra Windows" />
+            </div>
+          </div>
+          <div class="laptop-hinge"></div>
+          <div class="laptop-base"><div class="laptop-notch"></div></div>
+          <div class="laptop-shadow"></div>
+        </div>
+
+        <div id="phoneWrap" class="phone" style="display:none;">
+          <div class="phone-screen skeleton-box" id="phoneScreenBox">
+            <div class="phone-di"></div>
+            <img id="phoneImg" alt="Klyra Android" />
+          </div>
+        </div>
+
+        <p class="showcase-caption" id="slideCaption"></p>
+      </div>
+    </div>
+
+    <section class="band">
+      <h2 id="featHeading" style="font-size:24px;font-weight:700;">حماية سيبرانية مصممة للعمل المحلي السريع</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">60 FPS · AMSI + FORENSICS</span>
+          <h3 id="f1t">فحص شامل لكل الأقراص والملفات البرمجية</h3>
+          <p id="f1d">يكشف البرمجيات الخبيثة وتطبيقات EXE وسكربتات Python المشفّرة وملفات التجسس مع عرض الأدلة البرمجية والأسطر المكتشفة بدون أي لاج أو بطء.</p>
+        </div>
+        <div class="card">
+          <span class="tag">MULTI-ROUTER · MHz + TX RANGE</span>
+          <h3 id="f2t">إدارة الراوتر ومدى البث وترددات MHz</h3>
+          <p id="f2d">دعم مباشر لراوترات يمن 4G وسام 4G وهواوي وZTE وTenda وD-Link وTP-Link وميكروتيك مع تعديل عرض القناة MHz ومدى البث وطرد الأجهزة بجلسات دائمة مشفّرة.</p>
+        </div>
+        <div class="card">
+          <span class="tag">HOT-OTA · SHA-256 VERIFIED</span>
+          <h3 id="f3t">تحديثات تلقائية داخل شاشة التحميل</h3>
+          <p id="f3d">تُحدّث قواعد الحماية وملفات تعريف الراوترات بصمت أثناء فتح التطبيق مع تنزيل الملفات المتغيرة فقط والتحقق الكامل من بصمة SHA-256.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="./assets/s4tech-white.png" alt="S4Tech" style="width:44px;height:44px;filter:var(--logo-filter);" />
+        <div>
+          <div style="font-weight:700;font-size:16px;">S4Tech Security Engineering</div>
+          <div class="font-mono" id="otaBadge" style="font-size:12px;color:var(--text-muted);">Klyra Security · GitHub Verified Releases</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://github.com/0-d3y/klyra-security/releases/latest" target="_blank" rel="noopener" class="btn btn-sec">GitHub Releases</a>
+        <a href="https://t.me/s4tech_ye" target="_blank" rel="noopener" class="btn btn-sec">Telegram · @s4tech_ye</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const RELEASES = {
+      win: 'https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Windows-Setup.exe',
+      android: 'https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-release.apk'
+    };
+
+    const WIN_SLIDES = [
+      { src: './screenshots/windows/win-scan.png', ar: 'الفحص الشامل', en: 'Full Scan', car: 'رادار فوري بسرعة 60 إطار يفحص جميع الأقراص وEXE وبايثون وUSB', cen: '60 FPS zero-lag radar sweeping all drives, EXEs, Python scripts & USB' },
+      { src: './screenshots/windows/win-threat.png', ar: 'فحص الشيفرات', en: 'Code Forensics', car: 'كشف ملفات Python الخبيثة مع الأدلة البرمجية والأسطر المكتشفة', cen: 'Python & script malware detection with exact line-level evidence' },
+      { src: './screenshots/windows/win-network.png', ar: 'الراوتر وMHz', en: 'Router & MHz', car: 'إدارة الراوتر ومدى البث وترددات MHz وطرد الأجهزة بجلسة دائمة مشفّرة', cen: 'Native multi-router control, MHz channel tuning & encrypted persistent sessions' },
+      { src: './screenshots/windows/win-qr.png', ar: 'الربط بـ QR', en: 'QR Sync', car: 'ربط فوري وآمن للكمبيوتر عبر مسح رمز QR من تطبيق الهاتف', cen: 'Instant branded QR linking between your Android phone and Windows PC' },
+      { src: './screenshots/windows/win-drives.png', ar: 'الأقراص وUSB', en: 'Drives & USB', car: 'عرض وفحص جميع الأقراص الصلبة وفلاشات USB وخزنة العزل', cen: 'Inspect every mounted partition, removable USB drive & Quarantine Vault' }
+    ];
+
+    const AND_SLIDES = [
+      { src: './screenshots/android/android-radar.png', ar: 'الرادار الفوري', en: 'Live Radar', car: 'رادار فحص فوري للتطبيقات والملفات وشبكة Wi-Fi والأجهزة المتصلة', cen: 'Real-time circular radar scanning apps, storage & Wi-Fi devices' },
+      { src: './screenshots/android/android-threat.png', ar: 'رصد التهديدات', en: 'Threat Alert', car: 'نقاط رصد حمراء تفاعلية داخل الرادار لتصفية التهديدات فوراً', cen: 'Interactive red radar markers pinning confirmed threats live' },
+      { src: './screenshots/android/android-alerts.png', ar: 'التنبيهات', en: 'Alerts Center', car: 'مركز إشعارات منسّق مع التصفية الفورية وحذف التنبيهات', cen: 'Clean security alert feed with instant filtering and removal' },
+      { src: './screenshots/android/android-splash.png', ar: 'التحديث الفوري', en: 'Live Hot-OTA', car: 'تحديثات فورية للملفات المتغيرة داخل شاشة التحميل تلقائياً', cen: 'Silent delta updates right inside the startup splash screen' }
+    ];
+
+    function detectOs() {
+      const ua = navigator.userAgent || '';
+      if (/android/i.test(ua)) return 'Android';
+      if (/iPad|iPhone|iPod/.test(ua)) return 'iOS';
+      return 'Windows';
+    }
+
+    const os = detectOs();
+    let isAr = (localStorage.getItem('klyra_lang') || 'ar') === 'ar';
+    let mode = (os === 'Android' || os === 'iOS' || window.innerWidth < 768) ? 'mobile' : 'desktop';
+    let idx = 0;
+
+    function applyLocale() {
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('navBrand').textContent = isAr ? 'كلايرا' : 'Klyra';
+      document.getElementById('navBrand').className = isAr ? '' : 'font-brand';
+      document.getElementById('splashWord').textContent = isAr ? 'كلايرا' : 'Klyra';
+      document.getElementById('splashWord').className = 'splash-wordmark ' + (isAr ? '' : 'font-brand');
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'العربية';
+      document.getElementById('heroTitle').textContent = isAr ? 'تطبيقات حماية أصلية لويندوز وأندرويد' : 'Native endpoint protection for Windows and Android';
+      document.getElementById('heroDesc').textContent = isAr
+        ? 'فحص فوري بسرعة 60 إطار لكل الأقراص وتطبيقات EXE وملفات بايثون وفلاشات USB، مع إدارة كاملة للراوتر ومدى البث وترددات MHz وتحديثات تلقائية صامتة عبر GitHub.'
+        : 'Zero-lag 60 FPS threat radar for all drives, EXE apps, Python scripts, and USB media—paired with native multi-router MHz control and delta Hot-OTA updates.';
+      document.getElementById('repoCta').textContent = isAr ? 'المستودع الرسمي والتحقق SHA-256' : 'Official Repo & SHA-256';
+      const cta = document.getElementById('primaryCta');
+      const hint = document.getElementById('osHint');
+      const dot = document.getElementById('osDot');
+      if (os === 'iOS') {
+        cta.textContent = isAr ? 'قريباً سيتوفر على جهازك' : 'Coming soon to your device';
+        cta.removeAttribute('href'); cta.className = 'btn btn-sec';
+        dot.style.background = 'var(--warn)';
+        hint.textContent = isAr ? 'تم اكتشاف جهازك: iPhone / iPad (iOS)' : 'Detected: iPhone / iPad (iOS)';
+      } else if (os === 'Android') {
+        cta.textContent = isAr ? 'تحميل كلايرا للأندرويد' : 'Download Klyra for Android';
+        cta.href = RELEASES.android; cta.className = 'btn btn-accent';
+        hint.textContent = isAr ? 'تم اكتشاف جهازك: Android · تحميل مباشر وموقّع عبر GitHub' : 'Detected: Android · Signed GitHub Release';
+      } else {
+        cta.textContent = isAr ? 'تحميل كلايرا للويندوز' : 'Download Klyra for Windows';
+        cta.href = RELEASES.win; cta.className = 'btn btn-accent';
+        hint.textContent = isAr ? 'تم اكتشاف جهازك: Windows · مثبّت رسمي موقّع عبر GitHub' : 'Detected: Windows · Signed Installer via GitHub';
+      }
+      renderShowcase();
+    }
+
+    function renderShowcase() {
+      const slides = mode === 'mobile' ? AND_SLIDES : WIN_SLIDES;
+      const cur = slides[idx % slides.length];
+      document.getElementById('laptopWrap').style.display = mode === 'desktop' ? 'block' : 'none';
+      document.getElementById('phoneWrap').style.display = mode === 'mobile' ? 'block' : 'none';
+      document.getElementById('modeSwitchBtn').textContent = mode === 'desktop'
+        ? (isAr ? 'معاينة تطبيق الهاتف' : 'Mobile Preview')
+        : (isAr ? 'معاينة تطبيق الويندوز' : 'Windows Preview');
+
+      const tabsEl = document.getElementById('slideTabs');
+      tabsEl.innerHTML = '';
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (i === idx ? ' active' : '');
+        b.textContent = isAr ? s.ar : s.en;
+        b.onclick = () => { idx = i; renderShowcase(); };
+        tabsEl.appendChild(b);
+      });
+
+      const box = document.getElementById(mode === 'desktop' ? 'laptopScreenBox' : 'phoneScreenBox');
+      const img = document.getElementById(mode === 'desktop' ? 'laptopImg' : 'phoneImg');
+      box.classList.remove('loaded');
+      img.onload = () => box.classList.add('loaded');
+      img.src = cur.src;
+      if (img.complete) box.classList.add('loaded');
+      document.getElementById('slideCaption').textContent = isAr ? cur.car : cur.cen;
+    }
+
+    document.getElementById('langBtn').onclick = () => { isAr = !isAr; localStorage.setItem('klyra_lang', isAr ? 'ar' : 'en'); applyLocale(); };
+    document.getElementById('themeBtn').onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀' : '☾';
+    };
+    document.getElementById('modeSwitchBtn').onclick = () => { mode = mode === 'desktop' ? 'mobile' : 'desktop'; idx = 0; renderShowcase(); };
+
+    // Live OTA version badge fetch
+    fetch('./ota/manifest.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.ota_version) {
+          document.getElementById('otaBadge').textContent = `Klyra v${d.ota_version} · Windows v${d.windows_version || '1.0.0'} · Hot-OTA Active`;
+        }
+      }).catch(() => {});
+
+    // 7-Second Language-Aware Slow-Motion Splash Choreography
+    applyLocale();
+    (function runSplash() {
+      const splash = document.getElementById('splash');
+      if (sessionStorage.getItem('klyra_gh_splash_7s') === '1') { splash.remove(); return; }
+      const emb = document.getElementById('splashEmblem');
+      const word = document.getElementById('splashWordWrap');
+      const fill = document.getElementById('splashFill');
+      setTimeout(() => emb.classList.add('s1'), 220);
+      setTimeout(() => emb.classList.add('s2'), 1450);
+      setTimeout(() => word.classList.add('s3'), 3750);
+      const t0 = performance.now();
+      const DUR = 7000;
+      function tick(now) {
+        const pct = Math.min(100, ((now - t0) / DUR) * 100);
+        fill.style.width = pct + '%';
+        if (pct < 100) requestAnimationFrame(tick);
+        else {
+          sessionStorage.setItem('klyra_gh_splash_7s', '1');
+          splash.classList.add('hide');
+          setTimeout(() => splash.remove(), 420);
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+    setInterval(() => { idx = (idx + 1) % (mode === 'mobile' ? AND_SLIDES.length : WIN_SLIDES.length); renderShowcase(); }, 5000);
+  </script>
+</body>
+</html>
