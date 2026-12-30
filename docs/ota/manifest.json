@@ -1,13 +1,13 @@
 {
     "ota_version":  "5.0.0",
     "enabled":  true,
-    "notes_ar":  "تحديثات الحماية الشاملة، إدارة الراوتر وترددات MHz، والربط الفوري عبر QR",
+    "notes_ar":  "إصلاح حفظ تفعيلات الحماية في ويندوز، إصلاح فك حظر الأجهزة في الراوتر، تحسين توست اتصال جهاز جديد، وإصلاح تسجيل دخول راوترات ZTE/Tozed في أندرويد (vc24)",
     "windows_version":  "1.0.0",
     "files":  [
                   {
                       "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/signatures.json",
                       "path":  "signatures.json",
-                      "sha256":  "2f7c0a30d55c196a9fe1788c5818c420bfa24c14b0454f21cfb675644fabee84",
+                      "sha256":  "d59d319c0f2847b5fc8445baf6584995a1af8b818ce0a3d6886abdbe9432d396",
                       "size_bytes":  4068
                   },
                   {
@@ -23,8 +23,8 @@
                       "size_bytes":  242
                   }
               ],
-    "published_at":  "2026-12-30T22:45:21Z",
-    "notes_en":  "Full protection update, multi-router MHz broadcast control, and instant QR sync",
+    "published_at":  "2026-12-30T23:13:31Z",
+    "notes_en":  "Fixed Windows guard persistence, ZTE/Tozed MAC unblock, floating new-device toast, and Android ZTE/Tozed Base64+SHA256+CSRF router login (vc24)",
     "platforms":  [
                       "android",
                       "windows"
