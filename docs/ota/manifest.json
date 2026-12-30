@@ -7,7 +7,7 @@
                   {
                       "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/signatures.json",
                       "path":  "signatures.json",
-                      "sha256":  "da8c7939d8feb44e296370f3b903d1e911b6a8f0c3b77bc2826a811104ddb508",
+                      "sha256":  "2f7c0a30d55c196a9fe1788c5818c420bfa24c14b0454f21cfb675644fabee84",
                       "size_bytes":  4068
                   },
                   {
@@ -23,7 +23,7 @@
                       "size_bytes":  242
                   }
               ],
-    "published_at":  "2026-12-30T22:37:09Z",
+    "published_at":  "2026-12-30T22:45:21Z",
     "notes_en":  "Full protection update, multi-router MHz broadcast control, and instant QR sync",
     "platforms":  [
                       "android",
