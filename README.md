@@ -41,20 +41,24 @@
 
 <div align="center">
 
-### 🎬 الفيديو الترويجي الرسمي · Official Director's Cut Promo Video (HD + Yemeni VO & SFX)
+### 🎬 الفيديو الترويجي الرسمي · Official 3D Motion Promo Video (1080p HD — Two Editions)
 
 <table>
   <tr>
     <td align="center" width="100%">
-      <a href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Promo.mp4">
+      <a href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Promo-Voice.mp4">
         <img src="./screenshots/windows/win-threat.png" alt="Watch Klyra Security Official Promo Video" width="84%" />
       </a>
       <br /><br />
-      <a href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Promo.mp4">
-        <img src="https://img.shields.io/badge/▶_تشغيل_أو_تحميل_الفيديو_الترويجي_الكامل_(1080p_HD)-00D68F?style=for-the-badge&labelColor=0F172A" alt="Play Official Promo Video" height="36" />
+      <a href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Promo-Voice.mp4">
+        <img src="https://img.shields.io/badge/▶_النسخة_بالتعليق_العربي_الطبيعي_+_المؤثرات_(HD)-00D68F?style=for-the-badge&labelColor=0F172A" alt="Promo Video With Arabic Voiceover" height="36" />
+      </a>
+      &nbsp;&nbsp;
+      <a href="https://github.com/0-d3y/klyra-security/releases/latest/download/Klyra-Security-Promo-NoVoice.mp4">
+        <img src="https://img.shields.io/badge/▶_النسخة_بالمؤثرات_الصوتية_فقط_بدون_صوت_(HD)-38BDF8?style=for-the-badge&labelColor=0F172A" alt="Promo Video SFX Only No Voice" height="36" />
       </a>
       <br />
-      <sub>الفيديو الترويجي بدقة Full HD 1080p مع تعليق صوتي يمني احترافي ومؤثرات صوتية سينمائية · Direct Download from GitHub Releases</sub>
+      <sub>لقطات فيديو حيّة مصوّرة من التطبيق الفعلي بـ 30 FPS داخل أجهزة ثلاثية الأبعاد متحركة · Direct 1080p MP4 from GitHub Releases</sub>
     </td>
   </tr>
 </table>
