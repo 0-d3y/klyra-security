@@ -1,13 +1,13 @@
 {
     "ota_version":  "5.0.0",
     "enabled":  true,
-    "notes_ar":  "فصل فريق الدعم الرسمي الموثّق عن روبوت الذكاء الاصطناعي، تصميم أيقونة خاصة للروبوت وشعار التطبيق للدعم، دعم كامل للماركداون وأنيميشن يكتب الآن، الفحص الفعلي للجهاز بواسطة الروبوت، مربع إدخال مدمج بزر إرسال دائري، حفظ وحذف الدردشات، وفيديو ترويجي ثلاثي الأبعاد بنسختين (بصوت عربي سلس وبدون صوت).",
+    "notes_ar":  "مدرجات تغطية الراوتر الحية بالزمن الحقيقي، دعم Markdown في الإشعارات، تحسين الدردشة وأيقونة الروبوت الشفافة، وفيديو ترويجي هادئ بخط Cairo",
     "windows_version":  "1.0.0",
     "files":  [
                   {
                       "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/signatures.json",
                       "path":  "signatures.json",
-                      "sha256":  "9c24eb18a47ac578c3b55a13a8974f3449cb1e88e17af2a097be59ccd9957e18",
+                      "sha256":  "bdcbd17e20910098caf1a2f77e71765aa9891bfa832e67721a569b293c6387d4",
                       "size_bytes":  4068
                   },
                   {
@@ -23,8 +23,8 @@
                       "size_bytes":  242
                   }
               ],
-    "published_at":  "2026-12-31T01:17:11Z",
-    "notes_en":  "Separated Official Verified Support Team \u0026 Dedicated Klyra AI Security Robot with custom robot icon, full Markdown rendering, animated typing dots, real on-device AI malware scanning, integrated circular-send pill composer, persistent chat storage \u0026 deletion, and dual 3D Promo Video editions (Fluent Arabic Voice + SFX-Only).",
+    "published_at":  "2026-12-31T02:10:51Z",
+    "notes_en":  "Real-time live router signal bars, Markdown notifications, transparent robot icon \u0026 refined chat UX, and calm Cairo motion-graphics promo",
     "platforms":  [
                       "android",
                       "windows"
