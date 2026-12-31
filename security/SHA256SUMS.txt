@@ -1,4 +1,4 @@
 # Klyra Security Official Release SHA-256 Checksums (v5.0.0 / Windows v1.0.0)
 # Verify with: Get-FileHash <file> -Algorithm SHA256   OR   sha256sum <file>
-ae46744ebe27d11b583f7e322002d924d065e945abade84a380f1a9a4e56d8ef  Klyra-Security-Windows-Setup.exe
-1792f9bbbbde52217a9ec5dbf7729783dac51b0a12bc63a13296bfca43ff41e3  Klyra-Security-release.apk
+8be65e5a22148cc162f230cf87d7b2e9e7e2afb695df7c3fd8cb4ac3c175a613  Klyra-Security-Windows-Setup.exe
+cb2da94d8d98d63137a8afbed2437cbb9793ca93f4540b2f9d5e1eca5b5bddba  Klyra-Security-release.apk

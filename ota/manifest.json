@@ -1,13 +1,13 @@
 {
     "ota_version":  "5.0.0",
     "enabled":  true,
-    "notes_ar":  "إصلاح حفظ تفعيلات الحماية في ويندوز، إصلاح فك حظر الأجهزة في الراوتر، تحسين توست اتصال جهاز جديد، وإصلاح تسجيل دخول راوترات ZTE/Tozed في أندرويد (vc24)",
+    "notes_ar":  "إصدار v5.0.0 المتكامل: صفحة كاملة لفريق الدعم الرسمي الموثّق بالعلامة الزرقاء وتبويبة روبوت الذكاء الاصطناعي، إدارة شاملة لراوترات يمن 4G ومدرجات الإشارة وترددات MHz، فحص لحظي قبل النقل، وفيديو ترويجي بالتعليق اليمني.",
     "windows_version":  "1.0.0",
     "files":  [
                   {
                       "url":  "https://raw.githubusercontent.com/0-d3y/klyra-security/main/ota/files/signatures.json",
                       "path":  "signatures.json",
-                      "sha256":  "d59d319c0f2847b5fc8445baf6584995a1af8b818ce0a3d6886abdbe9432d396",
+                      "sha256":  "e04cce08960d99ba0623f7b66ef70c38cccf58e0bf3a73cdafc66f07569dee4f",
                       "size_bytes":  4068
                   },
                   {
@@ -23,8 +23,8 @@
                       "size_bytes":  242
                   }
               ],
-    "published_at":  "2026-12-30T23:13:31Z",
-    "notes_en":  "Fixed Windows guard persistence, ZTE/Tozed MAC unblock, floating new-device toast, and Android ZTE/Tozed Base64+SHA256+CSRF router login (vc24)",
+    "published_at":  "2026-12-31T00:23:57Z",
+    "notes_en":  "Klyra v5.0.0 Enterprise: Full-page WhatsApp Verified Support Team \u0026 AI Robot tab, full 4G LTE / Yemen 4G signal HUD \u0026 MHz broadcast control, pre-transfer guard, and 1080p Promo Video.",
     "platforms":  [
                       "android",
                       "windows"
